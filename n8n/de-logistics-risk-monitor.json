@@ -1,0 +1,44 @@
+{
+  "name": "DE Logistics Risk Monitor (PEGEL, Autobahn, NINA) -> Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 1 }]
+        }
+      },
+      "name": "Every Hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/keanukeanu~de-logistics-risk-monitor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"sources\": [\"pegelonline\", \"autobahn\", \"bbk_nina\"],\n  \"waters\": [\"RHEIN\"],\n  \"autobahns\": [\"A1\", \"A3\", \"A9\"],\n  \"includeClosures\": true,\n  \"includeTrafficWarnings\": true,\n  \"includeRoadworks\": false,\n  \"deltaOnly\": true,\n  \"maxItems\": 50\n}"
+      },
+      "name": "Fetch DE Logistics Disruptions (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Every Hour": {
+      "main": [[{ "node": "Fetch DE Logistics Disruptions (Apify)", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "note": "Set APIFY_TOKEN in n8n environment variables. Uses deltaOnly=true so only new/changed events are emitted and billed."
+  }
+}
