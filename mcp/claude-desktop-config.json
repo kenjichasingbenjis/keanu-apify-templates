@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "apify-hosted": {
+      "serverUrl": "https://mcp.apify.com?tools=actors,docs,runs,storage"
+    },
+    "apify-ats-jobs-local": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "keanukeanu/ats-jobs-api-mcp"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
