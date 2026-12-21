@@ -1,0 +1,44 @@
+{
+  "name": "ENISA EUVD & CISA KEV Exploited Alerts (NIS2) -> Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 6 }]
+        }
+      },
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/keanukeanu~enisa-euvd-monitor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"search\",\n  \"minCvss\": 7.0,\n  \"onlyExploited\": true,\n  \"enrichCisaKev\": true,\n  \"maxPages\": 1,\n  \"deltaOnly\": true,\n  \"maxItems\": 50\n}"
+      },
+      "name": "Fetch Exploited EUVD & KEV CVEs (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [[{ "node": "Fetch Exploited EUVD & KEV CVEs (Apify)", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "note": "Set APIFY_TOKEN in n8n environment variables. Uses mode=search + onlyExploited=true (paginates all ~1,896 KEVs) and deltaOnly=true. Excludes BSI CERT-Bund."
+  }
+}
