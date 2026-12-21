@@ -1,0 +1,44 @@
+{
+  "name": "ATS Jobs Last 24h (Remote AI/TS) -> Filter & Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24 }]
+        }
+      },
+      "name": "Every 24 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/keanukeanu~ats-jobs-api-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"ats\": [\"greenhouse\", \"lever\", \"ashby\"],\n  \"postedWithinHours\": 24,\n  \"remoteOnly\": true,\n  \"keywords\": [\"typescript\", \"ai\"],\n  \"maxBoards\": 25,\n  \"maxJobs\": 25,\n  \"includeDescription\": false\n}"
+      },
+      "name": "Fetch Live ATS Jobs (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Every 24 Hours": {
+      "main": [[{ "node": "Fetch Live ATS Jobs (Apify)", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "note": "Set APIFY_TOKEN in n8n environment variables. Default 512 MB handles large seed boards (SpaceX/Anduril 40-45 MB JSON)."
+  }
+}
