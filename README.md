@@ -1,6 +1,6 @@
 # keanu-apify-templates
 
-Ready-to-import **n8n**, **Claude/Cursor MCP**, and **Python** templates for 4 zero-browser, zero-proxy Apify Actors by [keanukeanu](https://apify.com/keanukeanu) (**[KONCEPT KREATION](https://konceptkreation.com/apis/)**).
+Ready-to-import **n8n**, **Claude/Cursor MCP**, and **Python** templates for 4 zero-browser, zero-proxy Apify Actors by [keanukeanu](https://apify.com/keanukeanu) (**[KONCEPT KREAITON](https://konceptkreation.com/apis/)**).
 
 - **API Docs, Pricing & FAQ:** [konceptkreation.com/apis/](https://konceptkreation.com/apis/)
 - **Engineering Guides:** [konceptkreation.com/guides/](https://konceptkreation.com/guides/)
