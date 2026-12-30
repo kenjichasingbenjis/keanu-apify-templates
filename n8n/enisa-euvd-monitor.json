@@ -15,7 +15,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/keanukeanu~enisa-euvd-monitor/run-sync-get-dataset-items",
+        "url": "https://api.apify.com/v2/acts/konceptkreation~enisa-euvd-monitor/run-sync-get-dataset-items",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [

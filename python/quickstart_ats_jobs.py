@@ -1,4 +1,4 @@
-"""Minimal quickstart for keanukeanu/ats-jobs-api-mcp.
+"""Minimal quickstart for konceptkreation/ats-jobs-api-mcp.
 
 Set APIFY_TOKEN in your environment before running:
   pip install apify-client
@@ -19,7 +19,7 @@ def main() -> None:
         sys.exit("Missing APIFY_TOKEN environment variable.")
 
     client = ApifyClient(token)
-    run = client.actor("keanukeanu/ats-jobs-api-mcp").call(
+    run = client.actor("konceptkreation/ats-jobs-api-mcp").call(
         run_input={
             "ats": ["greenhouse", "lever", "ashby"],
             "postedWithinHours": 24,

@@ -9,7 +9,7 @@
         "-y",
         "@apify/actors-mcp-server",
         "--actors",
-        "keanukeanu/ats-jobs-api-mcp"
+        "konceptkreation/ats-jobs-api-mcp"
       ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
